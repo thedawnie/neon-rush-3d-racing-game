@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b18" />
+    <title>NEON RUSH — 3D Racing</title>
+    <script type="module" crossorigin src="/assets/index-SsWdchP7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-7EWUUuLI.css">
+  </head>
+  <body>
+    <div id="game">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark">N</span><span>NEON<span class="accent"> RUSH</span></span></div>
+        <div class="stats">
+          <div class="stat"><small>SCORE</small><strong id="score">000000</strong></div>
+          <div class="stat"><small>SPEED</small><strong id="speed">0 <i>KM/H</i></strong></div>
+          <div class="stat"><small>DISTANCE</small><strong id="distance">0 <i>M</i></strong></div>
+        </div>
+      </div>
+      <div class="race-progress hidden" id="race-progress">
+        <div class="progress-label"><span>RACE PROGRESS</span><strong id="progress-text">0 / 5 KM</strong></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+      </div>
+      <button class="pause-btn hidden" id="pause-btn" aria-label="Pause race">II <span>PAUSE</span></button>
+
+      <div class="side-hint"><span class="pulse"></span> WEBGL RACING SIMULATOR</div>
+
+      <section class="overlay" id="start-screen">
+        <div class="eyebrow">ARCADE RACING EXPERIENCE</div>
+        <h1>NEON<br><span>RUSH</span></h1>
+        <p>Choose your race. Dodge traffic. Own the night.</p>
+        <div class="controls-preview">
+          <span><kbd>←</kbd> <kbd>→</kbd> STEER</span>
+          <span><kbd>↑</kbd> ACCELERATE</span>
+          <span><kbd>↓</kbd> BRAKE</span>
+        </div>
+        <div class="mode-options">
+          <button class="mode-btn career" id="career-btn">
+            <span>CAREER MODE</span>
+            <small>Complete 5 KM and claim your prize</small>
+            <b>→</b>
+          </button>
+          <button class="mode-btn endless" id="endless-btn">
+            <span>ENDLESS MODE</span>
+            <small>Keep racing and chase the high score</small>
+            <b>→</b>
+          </button>
+        </div>
+        <small class="subnote">Use your keyboard or the on-screen controls</small>
+      </section>
+
+      <section class="overlay hidden" id="game-over-screen">
+        <div class="eyebrow" id="game-over-mode">RACE COMPLETE</div>
+        <h2>GAME OVER<span>.</span></h2>
+        <p>Your run has ended. Ready for another lap?</p>
+        <div class="game-over-stats">
+          <div><small>FINAL SCORE</small><strong id="final-score">0</strong></div>
+          <div><small>DISTANCE</small><strong id="game-over-distance">0 M</strong></div>
+          <div><small>TIME</small><strong id="game-over-time">0:00</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="restart-btn">TRY AGAIN <b>↻</b></button>
+          <button id="game-over-menu-btn" class="secondary">MAIN MENU <b>⌂</b></button>
+        </div>
+      </section>
+
+      <section class="overlay hidden" id="pause-screen">
+        <div class="eyebrow">RACE INTERRUPTED</div>
+        <h2>GAME PAUSED<span>.</span></h2>
+        <p>Your race is frozen. Resume whenever you're ready.</p>
+        <div class="menu-actions pause-actions">
+          <button id="pause-resume-btn">RESUME GAME <b>▶</b></button>
+          <button id="pause-restart-btn" class="secondary">RESTART RACE <b>↻</b></button>
+          <button id="pause-menu-btn" class="secondary">MAIN MENU <b>⌂</b></button>
+        </div>
+      </section>
+
+      <section class="overlay hidden" id="victory-screen">
+        <div class="celebration" id="celebration" aria-hidden="true"></div>
+        <div class="victory-content">
+          <div class="eyebrow">CAREER COMPLETE</div>
+          <h2>YOU MADE IT<span>!</span></h2>
+          <p>Congratulations, Racer! You've successfully reached the finish line!</p>
+          <div class="victory-stats">
+            <div><small>FINAL SCORE</small><strong id="victory-score">0</strong></div>
+            <div><small>DISTANCE</small><strong id="victory-distance">5.00 KM</strong></div>
+            <div><small>COMPLETION TIME</small><strong id="victory-time">0:00</strong></div>
+          </div>
+          <button id="claim-btn">CLAIM YOUR PRIZE <b>★</b></button>
+        </div>
+      </section>
+
+      <section class="overlay hidden" id="prize-screen">
+        <div class="prize-content">
+          <div class="eyebrow">MYSTERY PRIZE</div>
+          <div class="gift-box" id="gift-box" role="button" tabindex="0" aria-label="Open the mystery gift">
+            <div class="gift-lid"></div>
+            <div class="gift-body"><span>?</span></div>
+            <div class="gift-ribbon"></div>
+          </div>
+          <p class="gift-instruction" id="gift-instruction">CLICK THE GIFT TO OPEN IT!</p>
+          <div class="prize-reveal" id="prize-reveal">
+            <img src="/assets/Dawnie.jpg" alt="The developer prize" />
+            <h2>SURPRISE!!!</h2>
+            <p>YOU WON THE MOST VALUABLE PRIZE IN THE GAME: THE DEVELOPER! HAHAHA!</p>
+            <strong>No refunds. No exchanges. 😂</strong>
+          </div>
+          <div class="next-actions hidden" id="next-actions">
+            <h3>WHAT'S NEXT, RACER?</h3>
+            <p>Ready to chase the finish line again?</p>
+            <div>
+              <button id="play-again-btn">PLAY AGAIN <b>↻</b></button>
+              <button id="main-menu-btn" class="secondary">MAIN MENU <b>⌂</b></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-hud">
+        <div><span class="live-dot"></span> LIVE TRACK</div>
+        <div>BEST <strong id="best-score">0</strong></div>
+      </div>
+      <div id="message" class="message"></div>
+      <div class="touch-controls" aria-label="Touch racing controls">
+        <div>
+          <button data-key="arrowleft" aria-label="Steer left">←</button>
+          <button data-key="arrowright" aria-label="Steer right">→</button>
+        </div>
+        <div>
+          <button data-key="arrowup" aria-label="Accelerate">↑</button>
+          <button data-key="arrowdown" aria-label="Brake">↓</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
