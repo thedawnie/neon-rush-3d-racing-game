@@ -143,8 +143,8 @@ Three.js manages the 3D scene, camera, lights, meshes, and rendering loop. The b
 
 ## Author
 
-**Name:** [Your Full Name]  
-**Course/Section:** [Your Course and Section]  
+**Name:** Donie Erl M. Bado  
+**Course/Section:** BSIT(NS) - CCC181/IT3N.1 
 **Subject:** App Development and Emerging Technologies  
 **Activity:** Lab 3 — Game Using WebGL (Individual)
 
